@@ -9,7 +9,6 @@ Live: https://geh-campos-lodge.vercel.app/  (backup: https://musksmith065-ship-i
 - `assets/`: logo, about image, `team/` photos, `institutions/` logos, `listings/` photos
 - `vercel.json`: caching and security headers for Vercel
 - `robots.txt`, `sitemap.xml`: for search engines
-- `docs/`: PROJECT_GUIDE.md and DEPLOY_GUIDE.md
 
 ## Team
 Haja Amie Sombie (Founder), Alfred Vandi (Project Leader, Tech Support & Web Admin), Mohamed Sheriff Kabia (Operations & Student Outreach), Ensah Junior Kallay (Housing & Verification Officer), Alexander S.J Thorpe (Quality Assurance & Documentation Lead).
