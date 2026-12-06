@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://geh-campos-lodge.vercel.app/sitemap.xml
