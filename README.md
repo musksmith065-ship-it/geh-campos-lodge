@@ -2,7 +2,7 @@
 Verified off-campus accommodation for students of every university and college in Freetown, Sierra Leone.
 Web Design Final Project, Limkokwing University of Creative Technology, Sierra Leone.
 
-Live: https://geh-campos-lodge.vercel.app/  (backup: https://musksmith065-ship-it.github.io/geh-campos-lodge/)
+Live: https://geh-campos-lodge.vercel.app/  (backup: https://musksmith065-ship-it.github.io/geh-campos-lodge/ & https://geh-campos-lodge.netlify.app/)
 
 ## Files
 - `index.html`: the whole website (HTML, CSS and JS in one file; 6 pages)
