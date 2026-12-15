@@ -908,15 +908,29 @@ footer,.site-footer{padding-bottom:env(safe-area-inset-bottom)}
   const MAIL_TO = 'musksmith065@gmail.com';
   const MAIL_ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL_TO;
   let lastSend = 0;
-  async function sendMail(fields) {
-    const body = Object.assign({ _template: 'table', _captcha: 'false' }, fields);
-    if (fields.email) body._replyto = fields.email; // lets us hit "Reply" and answer the sender directly
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+  /* Optional 2nd provider: paste a free Web3Forms access key here (web3forms.com) to get an automatic backup route. */
+  const WEB3FORMS_KEY = '';
+  async function postJSON(url, body, ms) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
     try {
-      const r = await fetch(MAIL_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       const j = await r.json().catch(() => ({}));
       return r.ok && (j.success === true || j.success === 'true');
     } catch (e) { return false; } finally { clearTimeout(timer); }
+  }
+  async function sendMail(fields) {
+    const body = Object.assign({ _template: 'table', _captcha: 'false' }, fields);
+    if (fields.email) body._replyto = fields.email; // lets us hit "Reply" and answer the sender directly
+    // 1) FormSubmit (up to 2 tries, 20s each: their server sometimes times out)
+    for (let i = 0; i < 2; i++) { if (await postJSON(MAIL_ENDPOINT, body, 20000)) return true; }
+    // 2) Backup provider, only if a key has been added above
+    if (WEB3FORMS_KEY) {
+      const w = Object.assign({ access_key: WEB3FORMS_KEY, subject: fields._subject || 'Geh Campos Lodge message', from_name: fields.name || 'Website visitor' }, fields);
+      if (fields.email) w.replyto = fields.email;
+      delete w._subject;
+      if (await postJSON('https://api.web3forms.com/submit', w, 20000)) return true;
+    }
+    return false;
   }
   function showNote(box, text, ok) { box.textContent = text; box.classList.add('show'); box.classList.toggle('warn', !ok); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   const sentReqs = () => store.get('gcl_reqs', []);
@@ -1021,7 +1035,7 @@ footer,.site-footer{padding-bottom:env(safe-area-inset-bottom)}
       resetForm(f); $('#msg-count').textContent = '0 / 500'; syncSubject();
     } else {
       $('#contact-after').classList.remove('hidden');
-      showNote($('#contact-success'), 'We could not send your message automatically (check your connection). Your text is kept below. Please use the WhatsApp or Email buttons to send it instead.', false);
+      showNote($('#contact-success'), 'We could not send your message automatically (our email service may be busy, or your connection is weak). Your text is kept below. Please use the WhatsApp or Email buttons to send it instead.', false);
     }
   });
   function initContact(q) {
