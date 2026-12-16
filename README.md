@@ -322,6 +322,5 @@ Landlords and hostel owners: register on the website, then send a listing reques
 
 © 2026 Geh Campos Lodge, DIT1102 Group 5. Built as a Web Design final project at Limkokwing University of Creative Technology, Sierra Leone.
 
-No licence has been chosen for this repository. All rights are reserved by the authors unless they add one.
-
+This is licensed under the MIT license, which allows others to use, modify, merge, publish, distribute, sublicense and sell copies of the software, provided that the original copyright notice and permission notice are included. 
 </div>
